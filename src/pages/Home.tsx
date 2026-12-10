@@ -41,10 +41,10 @@ export default function Home() {
   return (
     <>
       <section className="relative isolate min-h-[calc(100vh-76px)] overflow-hidden bg-navy">
-        <img src="/images/assembly-lineup.jpg" alt="Victory Secondary School Kassanda students on campus" className="absolute inset-0 h-full w-full object-cover object-center" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/30" />
-        <div className="hero-grid absolute inset-0 opacity-50" />
+        <img src="/images/assembly-lineup.jpg" alt="Victory Secondary School Kassanda students on campus" className="absolute inset-0 h-full w-full object-cover object-center brightness-110" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/95 from-10% via-navy/65 via-45% to-navy/5" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy/65 via-transparent to-navy/10" />
+        <div className="hero-grid absolute inset-0 opacity-35" />
         <div className="container-page relative flex min-h-[calc(100vh-76px)] items-center py-20">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-gold backdrop-blur">Kassanda · Uganda <Sparkles className="h-3.5 w-3.5" /></span>
