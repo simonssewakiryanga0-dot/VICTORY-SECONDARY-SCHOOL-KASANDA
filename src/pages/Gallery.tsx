@@ -14,7 +14,7 @@ function VideoCard({ video }: { video: GalleryVideo }) {
     const el = videoRef.current
     if (!el) return
     setPlaying(true)
-    el.play().catch(() => {})
+    el.play().catch(() => { })
   }
 
   return (
