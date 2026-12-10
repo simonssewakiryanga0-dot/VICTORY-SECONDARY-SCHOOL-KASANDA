@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-slate-50 font-body text-slate-700 antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-navy; }
+  ::selection { @apply bg-gold text-navy; }
+  :focus-visible { @apply outline-none ring-2 ring-gold ring-offset-2; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-royal px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:-translate-y-0.5 hover:bg-royal-dark hover:shadow-premium; }
+  .btn-gold { @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-bold text-navy shadow-card transition hover:-translate-y-0.5 hover:bg-gold-light; }
+  .btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-navy transition hover:border-royal hover:text-royal; }
+  .card { @apply rounded-3xl border border-slate-100 bg-white p-6 shadow-card; }
+  .section-space { @apply py-16 sm:py-20 lg:py-24; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-royal/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-royal; }
+  .glass { @apply border border-white/20 bg-white/10 backdrop-blur-xl; }
+  .prose-school p { @apply mb-4 leading-8 text-slate-600; }
+  .prose-school h3 { @apply mb-3 mt-8 text-xl font-bold; }
+  .input { @apply w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy outline-none transition placeholder:text-slate-400 focus:border-royal focus:bg-white focus:ring-2 focus:ring-royal/15; }
+}
+
+.hero-grid {
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.text-balance { text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
