@@ -1,9 +1,17 @@
 import { useState, type ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
-import { CheckCircle2, Loader2, Send } from 'lucide-react'
-import type { ApplicationPayload, ApplicationSubmission } from '../types'
+import { AlertCircle, CheckCircle2, Copy, Loader2, Send } from 'lucide-react'
+import type { ApplicationPayload } from '../types'
 import { aLevelCombinations, aLevelCombinationsNote } from '../data/academics'
 import { formatUGX, getTermFeeAmount, registrationFee } from '../data/fees'
+
+interface SubmittedResult {
+  referenceNumber: string
+  studentName: string
+  level: string
+  boarding: string
+  combination?: string
+}
 
 export default function ApplicationForm() {
   const { register, handleSubmit, reset, watch, formState: { errors } } = useForm<ApplicationPayload>({
@@ -24,51 +32,97 @@ export default function ApplicationForm() {
     }
   })
   const [sending, setSending] = useState(false)
-  const [sent, setSent] = useState(false)
+  const [submitted, setSubmitted] = useState<SubmittedResult | null>(null)
+  const [serverError, setServerError] = useState<string | null>(null)
+  const [copied, setCopied] = useState(false)
+
   const level = watch('level')
   const boarding = watch('boarding')
   const estimatedTermFee = getTermFeeAmount(level, boarding)
 
-  const onSubmit = (data: ApplicationPayload) => {
+  const onSubmit = async (data: ApplicationPayload) => {
     setSending(true)
-    const submission: ApplicationSubmission = {
-      ...data,
-      studentName: data.studentName.trim(),
-      parentName: data.parentName.trim(),
-      phone: data.phone.trim(),
-      email: data.email.trim(),
-      district: data.district.trim(),
-      previousSchool: data.previousSchool.trim(),
-      combination: data.level === 'A-Level' ? (data.combination || '') : '',
-      notes: data.notes?.trim() || '',
-      registrationFeeUGX: registrationFee.amount,
-      estimatedTermFeeUGX: getTermFeeAmount(data.level, data.boarding),
-      reference: `VSS-${Date.now()}`,
-      createdAt: new Date().toISOString()
-    }
+    setServerError(null)
+    try {
+      const payload = {
+        ...data,
+        studentName: data.studentName.trim(),
+        parentName: data.parentName.trim(),
+        phone: data.phone.trim(),
+        email: data.email.trim(),
+        district: data.district.trim(),
+        previousSchool: data.previousSchool.trim(),
+        combination: data.level === 'A-Level' ? (data.combination || '') : '',
+        notes: data.notes?.trim() || ''
+      }
 
-    setTimeout(() => {
-      const existing: ApplicationSubmission[] = JSON.parse(localStorage.getItem('vss-applications') || '[]')
-      localStorage.setItem('vss-applications', JSON.stringify([...existing, submission]))
-      setSending(false)
-      setSent(true)
+      const res = await fetch('/api/applications', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      const json = await res.json().catch(() => ({}))
+
+      if (!res.ok || !json.success) {
+        const firstFieldErr = json.errors ? (Object.values(json.errors)[0] as string) : null
+        setServerError(firstFieldErr || json.message || 'Unable to submit your application right now. Please try again.')
+        return
+      }
+
+      setSubmitted({
+        referenceNumber: json.referenceNumber,
+        studentName: payload.studentName,
+        level: payload.level,
+        boarding: payload.boarding,
+        combination: payload.combination
+      })
       reset()
-    }, 900)
+    } catch {
+      setServerError('Network error — unable to reach the admissions server. Please check your connection or call +256 777 227021.')
+    } finally {
+      setSending(false)
+    }
   }
 
-  if (sent) {
+  if (submitted) {
     return (
       <div className="rounded-3xl border border-growth/20 bg-growth/5 p-8 text-center">
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-growth text-white"><CheckCircle2 className="h-7 w-7" /></div>
-        <h3 className="mt-4 text-xl font-bold">Application saved for demonstration</h3>
-        <p className="mt-2 text-sm leading-6 text-slate-600">Your details were stored locally in this browser pending backend activation. To complete admission now, call +256 777 227021 or +256 757 941442 (WhatsApp), or email kassandavictoryss@gmail.com.</p>
-        <button onClick={() => setSent(false)} className="btn-primary mt-5">Start another application</button>
+        <h3 className="mt-4 text-xl font-bold">Application Submitted Successfully</h3>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          Thank you! Your admission application for <strong className="text-navy">{submitted.studentName}</strong> ({submitted.level} · {submitted.boarding}{submitted.combination ? ` · ${submitted.combination}` : ''}) has been received by Victory Secondary School Kassanda.
+        </p>
+        <div className="mx-auto mt-5 max-w-xs rounded-2xl border border-royal/20 bg-white p-4 shadow-sm">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Your Reference Number</p>
+          <p className="mt-1 font-display text-2xl font-extrabold tracking-wide text-navy">{submitted.referenceNumber}</p>
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard?.writeText(submitted.referenceNumber)
+              setCopied(true)
+              setTimeout(() => setCopied(false), 2000)
+            }}
+            className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-royal hover:underline"
+          >
+            <Copy className="h-3.5 w-3.5" /> {copied ? 'Copied!' : 'Copy reference number'}
+          </button>
+        </div>
+        <p className="mt-4 text-xs leading-5 text-slate-500">
+          Please keep this reference number safe. For immediate assistance, call +256 777 227021 or +256 757 941442 (WhatsApp).
+        </p>
+        <button type="button" onClick={() => setSubmitted(null)} className="btn-primary mt-5">Submit another application</button>
       </div>
     )
   }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4" noValidate>
+      {serverError && (
+        <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold leading-5 text-red-700" role="alert">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{serverError}</span>
+        </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Student full name" error={errors.studentName?.message}><input {...register('studentName', { required: 'Student name is required' })} className="input" placeholder="Learner's full name" /></Field>
         <Field label="Date of birth" error={errors.dateOfBirth?.message}><input type="date" {...register('dateOfBirth', { required: 'Date of birth is required' })} className="input" /></Field>
@@ -95,7 +149,7 @@ export default function ApplicationForm() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Phone number" error={errors.phone?.message}><input {...register('phone', { required: 'Phone number is required', minLength: { value: 9, message: 'Enter a valid phone number' } })} className="input" placeholder="+256 ..." /></Field>
-        <Field label="Email address" error={errors.email?.message}><input type="email" {...register('email', { required: 'Email is required', pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Enter a valid email' } })} className="input" /></Field>
+        <Field label="Email address (optional for confirmation)" error={errors.email?.message}><input type="email" {...register('email', { pattern: { value: /^$|^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Enter a valid email' } })} className="input" placeholder="you@example.com" /></Field>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="District" error={errors.district?.message}><input {...register('district', { required: 'District is required' })} className="input" placeholder="e.g. Kassanda" /></Field>
@@ -111,8 +165,7 @@ export default function ApplicationForm() {
         <strong className="text-navy">Estimated fees ({level} · {boarding === 'Boarding' && level === 'A-Level' ? 'Hostel / Boarding' : boarding}):</strong> {formatUGX(estimatedTermFee)} / term + {formatUGX(registrationFee.amount)} one-time registration fee.
       </div>
       <Field label="Anything else we should know? (optional)"><textarea rows={3} {...register('notes')} className="input resize-none" placeholder="Support needs, questions or additional information" /></Field>
-      <p className="rounded-xl bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-800">Frontend preview: submissions are stored locally in this browser until the backend API is connected.</p>
-      <button type="submit" disabled={sending} className="btn-primary w-full disabled:opacity-60">{sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{sending ? 'Saving application...' : 'Submit application'}</button>
+      <button type="submit" disabled={sending} className="btn-primary w-full disabled:opacity-60">{sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{sending ? 'Submitting application...' : 'Submit Application'}</button>
     </form>
   )
 }

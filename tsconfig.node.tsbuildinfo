@@ -1,1 +1,1 @@
-{"root":["./vite.config.ts"],"version":"5.6.3"}
+{"root":["./vite.config.ts","./server/auth.ts","./server/csv.ts","./server/db.ts","./server/index.ts","./server/mailer.ts","./server/validation.ts"],"version":"5.6.3"}

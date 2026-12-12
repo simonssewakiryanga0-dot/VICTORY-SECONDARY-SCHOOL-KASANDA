@@ -10,6 +10,7 @@ import News from './pages/News'
 import NewsArticle from './pages/NewsArticle'
 import GalleryPage from './pages/Gallery'
 import Contact from './pages/Contact'
+import Admin from './pages/Admin'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/news/:slug" element={<NewsArticle />} />
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/admin" element={<Admin />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

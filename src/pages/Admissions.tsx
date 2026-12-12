@@ -71,8 +71,8 @@ export default function Admissions() {
       <section id="apply" className="section-space bg-white">
         <div className="container-page grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
           <div>
-            <SectionTitle eyebrow="Student application" title="Start a demonstration application." text="Use this form to preview the admissions flow. Your responses are saved only in this browser and are not sent to the school." />
-            <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-800">This form is for demonstration. Do not enter sensitive personal information. A real application must be submitted through the school's official process.</div>
+            <SectionTitle eyebrow="Student application" title="Apply online for 2027 admissions." text="Submit your learner's details directly to Victory Secondary School Kassanda and receive an instant application reference number." />
+            <div className="mt-6 rounded-2xl border border-royal/15 bg-slate-50 p-5 text-sm leading-6 text-slate-600">Once submitted, you will receive a unique <strong className="text-navy">VSS-2027-XXXX</strong> reference number. Keep it safe for follow-up with our admissions office.</div>
           </div>
           <div className="rounded-[2rem] border border-slate-100 bg-white p-6 shadow-card sm:p-8"><ApplicationForm /></div>
         </div>

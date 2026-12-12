@@ -32,7 +32,7 @@ export default function Contact() {
           </div>
           <div className="rounded-[2rem] border border-slate-100 bg-white p-6 shadow-card sm:p-8">
             <h2 className="text-2xl font-bold">Send an enquiry</h2>
-            <p className="mt-2 text-sm text-slate-500">This demonstration form saves your message in this browser only.</p>
+            <p className="mt-2 text-sm text-slate-500">Send your enquiry directly to Victory Secondary School Kassanda administration.</p>
             <div className="mt-5"><ContactForm /></div>
           </div>
         </div>
