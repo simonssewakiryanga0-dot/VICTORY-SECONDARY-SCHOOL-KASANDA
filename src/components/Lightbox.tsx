@@ -23,7 +23,7 @@ export default function Lightbox({ images, index, onClose, onPrev, onNext }: { i
       </div>
       <div className="relative flex flex-1 items-center justify-center py-4">
         <button onClick={onPrev} className="absolute left-0 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:left-4" aria-label="Previous image"><ChevronLeft className="h-6 w-6" /></button>
-        <img src={image.src} alt={image.alt} className="max-h-[75vh] max-w-full rounded-2xl object-contain shadow-2xl" />
+        <img src={image.src} alt={image.alt} className="max-h-[82vh] max-w-full rounded-2xl object-contain shadow-2xl" />
         <button onClick={onNext} className="absolute right-0 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:right-4" aria-label="Next image"><ChevronRight className="h-6 w-6" /></button>
       </div>
       <p className="text-center text-xs text-white/60">{image.title} — {image.category}</p>

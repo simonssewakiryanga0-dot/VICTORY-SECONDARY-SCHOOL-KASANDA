@@ -1,9 +1,10 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, FlaskConical, Globe2, GraduationCap, HeartHandshake, Home as HomeIcon, MapPin, Music2, Play, Quote, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
 import NewsCard from '../components/NewsCard'
-import HeroVideoButton from '../components/HeroVideoButton'
+import HeroVideoButton, { NativeVideoModal } from '../components/HeroVideoButton'
 import { news } from '../data/news'
 import { events } from '../data/events'
 import { schoolInfo } from '../data/schoolInfo'
@@ -39,6 +40,7 @@ const testimonials = [
 ]
 
 export default function Home() {
+  const [videoOpen, setVideoOpen] = useState(false)
   return (
     <>
       <section className="relative isolate flex min-h-[calc(100vh-76px)] flex-col justify-between overflow-hidden bg-navy">
@@ -54,9 +56,9 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/admissions" className="btn-gold">Apply Now <ArrowRight className="h-4 w-4" /></Link>
               <Link to="/about" className="btn-outline">Discover Our School</Link>
-              <a href={schoolInfo.youtube} target="_blank" rel="noreferrer" className="btn-outline">
+              <button type="button" onClick={() => setVideoOpen(true)} className="btn-outline">
                 <Play className="h-4 w-4 fill-current text-gold" /> Watch School Video
-              </a>
+              </button>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/60">
               <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-gold" /> O-Level & A-Level</span>
@@ -65,7 +67,7 @@ export default function Home() {
             </div>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.75, delay: 0.15 }} className="flex items-center justify-center lg:flex-1">
-            <HeroVideoButton />
+            <HeroVideoButton onOpen={() => setVideoOpen(true)} />
           </motion.div>
         </div>
         <div className="relative z-10">
@@ -169,9 +171,9 @@ export default function Home() {
           </div>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link to="/school-life" className="btn-primary">Explore school life <ArrowRight className="h-4 w-4" /></Link>
-            <a href={schoolInfo.youtube} target="_blank" rel="noreferrer" className="btn-ghost">
-              <Play className="h-4 w-4 fill-current text-royal" /> Watch Akadodi Video
-            </a>
+            <button type="button" onClick={() => setVideoOpen(true)} className="btn-ghost">
+              <Play className="h-4 w-4 fill-current text-royal" /> Watch Victory Dance
+            </button>
           </div>
         </div>
       </section>
@@ -237,6 +239,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <NativeVideoModal open={videoOpen} onClose={() => setVideoOpen(false)} />
     </>
   )
 }

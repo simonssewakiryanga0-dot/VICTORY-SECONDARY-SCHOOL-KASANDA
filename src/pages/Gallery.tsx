@@ -1,139 +1,109 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Camera, ExternalLink, Film, Play, X } from 'lucide-react'
+import { Camera, ChevronLeft, ChevronRight, Film, Play, X } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import SectionTitle from '../components/SectionTitle'
 import Lightbox from '../components/Lightbox'
-import TikTokIcon from '../components/TikTokIcon'
 import { galleryCategories, galleryImages, galleryVideos } from '../data/gallery'
 import type { GalleryVideo } from '../types'
 
-function VideoCard({ video, onOpenTikTok }: { video: GalleryVideo; onOpenTikTok: (v: GalleryVideo) => void }) {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [playing, setPlaying] = useState(false)
-
-  const handlePlay = () => {
-    if (video.tiktokId) {
-      onOpenTikTok(video)
-      return
-    }
-    setPlaying(true)
-    if (!video.youtubeId) {
-      videoRef.current?.play().catch(() => { })
-    }
-  }
-
+function VideoCard({ video, onOpen }: { video: GalleryVideo; onOpen: () => void }) {
   return (
-    <div id={video.youtubeId ? `video-${video.youtubeId}` : undefined} className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-card transition hover:-translate-y-0.5 hover:shadow-premium">
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group overflow-hidden rounded-2xl border border-slate-100 bg-white text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-premium"
+      aria-label={`Play ${video.title}`}
+    >
       <div className="relative aspect-video w-full bg-navy">
-        {video.tiktokId ? (
-          <>
-            <img
-              src={video.poster || '/images/prom-party-1.jpg'}
-              alt={video.title}
-              loading="lazy"
-              className="h-full w-full object-cover object-top"
-            />
-            <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-navy/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">
-              <TikTokIcon className="h-3 w-3 text-gold" /> TikTok
-            </span>
-          </>
-        ) : video.youtubeId ? (
-          playing ? (
-            <iframe
-              src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
-              title={video.title}
-              className="h-full w-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          ) : (
-            <img
-              src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
-              alt={video.title}
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          )
+        {video.youtubeId ? (
+          <img
+            src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
+            alt={video.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          />
         ) : (
           <video
-            ref={videoRef}
-            controls={playing}
+            src={`${video.src}#t=0.1`}
             preload="metadata"
+            muted
             playsInline
-            onPlay={() => setPlaying(true)}
-            onPause={() => { if (videoRef.current?.currentTime === 0) setPlaying(false) }}
-            onEnded={() => setPlaying(false)}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             aria-label={video.title}
-          >
-            <source src={video.src} type="video/mp4" />
-          </video>
+          />
         )}
-        {!playing && (
-          <button
-            type="button"
-            onClick={handlePlay}
-            className="group absolute inset-0 grid place-items-center bg-navy/40 transition hover:bg-navy/50"
-            aria-label={`Play ${video.title}`}
-          >
-            <span className="grid h-14 w-14 place-items-center rounded-full bg-gold text-navy shadow-premium transition group-hover:scale-105">
-              <Play className="ml-0.5 h-6 w-6 fill-current" />
-            </span>
-          </button>
-        )}
+        <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-navy/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-gold backdrop-blur">
+          <Film className="h-3 w-3" /> {video.category}
+        </span>
+        <span className="absolute inset-0 grid place-items-center bg-navy/25 transition group-hover:bg-navy/40">
+          <span className="grid h-14 w-14 place-items-center rounded-full bg-gold text-navy shadow-premium transition group-hover:scale-110">
+            <Play className="ml-0.5 h-6 w-6 fill-current" />
+          </span>
+        </span>
       </div>
-      <div className="flex items-center justify-between gap-2 p-4">
-        <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-navy">{video.title}</p>
-          <p className="mt-0.5 text-xs font-semibold text-royal">{video.category}</p>
-        </div>
-        {video.youtubeId && (
-          <a
-            href={video.youtubeUrl || `https://youtu.be/${video.youtubeId}`}
-            target="_blank"
-            rel="noreferrer"
-            className="shrink-0 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-navy transition hover:bg-royal hover:text-white"
-          >
-            YouTube
-          </a>
-        )}
-        {video.tiktokUrl && (
-          <a
-            href={video.tiktokUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-navy transition hover:bg-navy hover:text-white"
-          >
-            <TikTokIcon className="h-3 w-3" /> TikTok
-          </a>
-        )}
+      <div className="p-4">
+        <p className="truncate text-sm font-bold text-navy">{video.title}</p>
+        <p className="mt-0.5 text-xs font-semibold text-royal">{video.category}</p>
       </div>
-    </div>
+    </button>
   )
 }
 
-function TikTokModal({ video, onClose }: { video: GalleryVideo | null; onClose: () => void }) {
+function InlineVideoModal({
+  videos,
+  index,
+  onClose,
+  onPrev,
+  onNext
+}: {
+  videos: GalleryVideo[]
+  index: number | null
+  onClose: () => void
+  onPrev: () => void
+  onNext: () => void
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const video = index !== null ? videos[index] : null
+
   useEffect(() => {
-    if (!video) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    if (!video) {
+      videoRef.current?.pause()
+      return
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        videoRef.current?.pause()
+        onClose()
+      }
+      if (e.key === 'ArrowLeft' && videos.length > 1) onPrev()
+      if (e.key === 'ArrowRight' && videos.length > 1) onNext()
+    }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
     return () => {
+      videoRef.current?.pause()
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [video, onClose])
+  }, [video, videos.length, onClose, onPrev, onNext])
+
+  const handleClose = () => {
+    videoRef.current?.pause()
+    onClose()
+  }
+
+  const isSquare = Boolean(video && !video.youtubeId)
 
   return (
     <AnimatePresence>
-      {video && video.tiktokId && (
+      {video && index !== null && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          onClick={onClose}
+          onClick={handleClose}
           role="dialog"
           aria-modal="true"
           aria-label={video.title}
@@ -145,48 +115,69 @@ function TikTokModal({ video, onClose }: { video: GalleryVideo | null; onClose: 
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ duration: 0.24 }}
             onClick={e => e.stopPropagation()}
-            className="flex max-h-[92vh] w-full max-w-[400px] flex-col overflow-hidden rounded-3xl border border-white/15 bg-navy shadow-2xl"
+            style={isSquare ? { maxWidth: 'min(92vw, 540px, 72vh)' } : undefined}
+            className={`w-full overflow-hidden rounded-3xl border border-white/15 bg-navy shadow-2xl ${isSquare ? '' : 'max-w-4xl'}`}
           >
-            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5">
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
               <div className="min-w-0">
-                <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
-                  <TikTokIcon className="h-3 w-3" /> {video.category}
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
+                  {video.category} · {index + 1} / {videos.length}
                 </p>
-                <h3 className="truncate font-display text-sm font-bold text-white">{video.title}</h3>
+                <h3 className="truncate font-display text-base font-bold text-white sm:text-lg">{video.title}</h3>
               </div>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 aria-label="Close video"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="relative h-[68vh] min-h-[420px] max-h-[640px] w-full bg-black">
-              <iframe
-                src={`https://www.tiktok.com/embed/v2/${video.tiktokId}`}
-                title={video.title}
-                className="h-full w-full"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-
-            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3 text-xs text-white/60">
-              <span>Press Esc or tap outside to close</span>
-              {video.tiktokUrl && (
-                <a
-                  href={video.tiktokUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1 font-bold text-gold transition hover:text-gold-light"
-                >
-                  Open in TikTok <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+            <div className={`relative w-full overflow-hidden bg-navy ${isSquare ? 'aspect-square' : 'aspect-video'}`}>
+              {video.youtubeId ? (
+                <iframe
+                  key={video.youtubeId}
+                  src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
+                  title={video.title}
+                  className="h-full w-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              ) : (
+                <video
+                  key={video.src}
+                  ref={videoRef}
+                  src={video.src}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-cover"
+                />
               )}
             </div>
+
+            {videos.length > 1 && (
+              <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3 sm:px-6">
+                <button
+                  type="button"
+                  onClick={onPrev}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-white/20 sm:px-4"
+                >
+                  <ChevronLeft className="h-4 w-4" /> Previous video
+                </button>
+                {!isSquare && <span className="hidden text-xs text-white/50 sm:inline">Use ← / → keys or Esc to close</span>}
+                <button
+                  type="button"
+                  onClick={onNext}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-white/20 sm:px-4"
+                >
+                  Next video <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            )}
           </motion.div>
         </motion.div>
       )}
@@ -196,61 +187,110 @@ function TikTokModal({ video, onClose }: { video: GalleryVideo | null; onClose: 
 
 export default function GalleryPage() {
   const [category, setCategory] = useState<string>('All')
-  const [index, setIndex] = useState<number | null>(null)
-  const [activeTikTok, setActiveTikTok] = useState<GalleryVideo | null>(null)
+  const [photoIndex, setPhotoIndex] = useState<number | null>(null)
+  const [videoIndex, setVideoIndex] = useState<number | null>(null)
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {
+      All: galleryImages.length + galleryVideos.length
+    }
+    for (const c of galleryCategories) {
+      if (c === 'All') continue
+      counts[c] =
+        galleryImages.filter(i => i.category === c).length +
+        galleryVideos.filter(v => v.category === c).length
+    }
+    return counts
+  }, [])
 
   const images = useMemo(
     () => (category === 'All' ? galleryImages : galleryImages.filter(i => i.category === category)),
     [category]
   )
+
   const videos = useMemo(
-    () => (category === 'All' || !galleryVideos.some(v => v.category === category) ? galleryVideos : galleryVideos.filter(v => v.category === category)),
+    () => (category === 'All' ? galleryVideos : galleryVideos.filter(v => v.category === category)),
     [category]
   )
 
   return (
     <>
-      <PageHero eyebrow="Gallery" title="A visual journey through school life." text="Explore our school compound, O-Level and A-Level learners, sports, MDD, prom party and celebrations." image="/images/students-studying.jpg" crumb="Gallery" />
+      <PageHero
+        eyebrow="Gallery"
+        title="A visual journey through school life."
+        text="Explore our school compound, O-Level and A-Level learners, sports, MDD, prom party and celebrations."
+        image="/images/students-studying.jpg"
+        crumb="Gallery"
+      />
 
-      <section className="section-space bg-white">
+      <section className="border-b border-slate-100 bg-white py-8">
         <div className="container-page">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter gallery by category">
               {galleryCategories.map(c => (
                 <button
                   key={c}
-                  onClick={() => { setCategory(c); setIndex(null) }}
-                  className={`rounded-full px-4 py-2 text-xs font-bold transition ${category === c ? 'bg-royal text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:text-navy'}`}
+                  onClick={() => {
+                    setCategory(c)
+                    setPhotoIndex(null)
+                    setVideoIndex(null)
+                  }}
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition ${
+                    category === c ? 'bg-royal text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:text-navy'
+                  }`}
                 >
-                  {c}
+                  <span>{c}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                      category === c ? 'bg-white/20 text-white' : 'bg-white text-slate-500'
+                    }`}
+                  >
+                    {categoryCounts[c] ?? 0}
+                  </span>
                 </button>
               ))}
             </div>
             <p className="text-xs font-semibold text-slate-500">
-              {images.length} {images.length === 1 ? 'photo' : 'photos'} · {videos.length} {videos.length === 1 ? 'video' : 'videos'}
+              {images.length} {images.length === 1 ? 'photo' : 'photos'}
+              {videos.length > 0 && ` · ${videos.length} ${videos.length === 1 ? 'video' : 'videos'}`}
             </p>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-6 flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-600">
-            <Camera className="h-4 w-4 shrink-0 text-royal" />
-            Official photographs from Victory Secondary School Kassanda. Click any photo to view full size.
-          </div>
+      {images.length > 0 && (
+        <section className="section-space bg-white">
+          <div className="container-page">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <SectionTitle
+                eyebrow="Photos"
+                title={category === 'All' ? 'School Photos' : `${category} Photos`}
+                text="Official photographs from Victory Secondary School Kassanda. Click any photo to open full size."
+              />
+              <div className="inline-flex items-center gap-2 rounded-full bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-600">
+                <Camera className="h-4 w-4 text-royal" />
+                {images.length} {images.length === 1 ? 'photo' : 'photos'}
+              </div>
+            </div>
 
-          {images.length > 0 ? (
-            <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 items-start gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {images.map((img, i) => (
                 <button
                   key={img.id}
-                  onClick={() => setIndex(i)}
+                  onClick={() => setPhotoIndex(i)}
                   className="group overflow-hidden rounded-2xl border border-slate-100 bg-white text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-premium"
                   aria-label={`Open ${img.title}`}
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                  <div className={img.fullFit ? 'w-full overflow-hidden bg-slate-50' : 'aspect-[4/3] w-full overflow-hidden bg-slate-100'}>
                     <img
                       src={img.src}
                       alt={img.alt}
                       loading="lazy"
-                      className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+                      className={
+                        img.fullFit
+                          ? 'h-auto w-full object-contain transition duration-700 group-hover:scale-[1.03]'
+                          : 'h-full w-full object-cover object-top transition duration-700 group-hover:scale-105'
+                      }
                     />
                   </div>
                   <div className="p-3">
@@ -260,40 +300,51 @@ export default function GalleryPage() {
                 </button>
               ))}
             </div>
-          ) : (
-            <div className="mt-8 rounded-3xl border border-dashed border-slate-200 p-10 text-center">
-              <Film className="mx-auto h-7 w-7 text-royal" />
-              <p className="mt-3 font-bold text-navy">{category} highlights are featured in the School Videos section below.</p>
-              <a href="#school-videos" className="mt-3 inline-block text-sm font-bold text-royal hover:underline">Jump to School Videos</a>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section id="school-videos" className="section-space bg-slate-50">
-        <div className="container-page">
-          <SectionTitle
-            eyebrow="Watch"
-            title={category === 'Prom Party' ? 'Prom Party Videos' : category === 'MDD' ? 'MDD Videos' : 'School Videos'}
-            text="Click the play button on any video to watch MDD performances, Prom Party reels and school celebrations."
-          />
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {videos.map(v => <VideoCard key={v.id} video={v} onOpenTikTok={setActiveTikTok} />)}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {index !== null && (
+      {videos.length > 0 && (
+        <section id="school-videos" className={`section-space ${images.length > 0 ? 'bg-slate-50' : 'bg-white'}`}>
+          <div className="container-page">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <SectionTitle
+                eyebrow="Watch"
+                title={category === 'All' ? 'School Videos' : `${category} Videos`}
+                text="Click any video to watch directly on our website with play, pause, volume and fullscreen controls."
+              />
+              <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-600 shadow-sm">
+                <Film className="h-4 w-4 text-royal" />
+                {videos.length} {videos.length === 1 ? 'video' : 'videos'}
+              </div>
+            </div>
+
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {videos.map((v, i) => (
+                <VideoCard key={v.id} video={v} onOpen={() => setVideoIndex(i)} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {photoIndex !== null && (
         <Lightbox
           images={images}
-          index={index}
-          onClose={() => setIndex(null)}
-          onPrev={() => setIndex((index - 1 + images.length) % images.length)}
-          onNext={() => setIndex((index + 1) % images.length)}
+          index={photoIndex}
+          onClose={() => setPhotoIndex(null)}
+          onPrev={() => setPhotoIndex((photoIndex - 1 + images.length) % images.length)}
+          onNext={() => setPhotoIndex((photoIndex + 1) % images.length)}
         />
       )}
 
-      <TikTokModal video={activeTikTok} onClose={() => setActiveTikTok(null)} />
+      <InlineVideoModal
+        videos={videos}
+        index={videoIndex}
+        onClose={() => setVideoIndex(null)}
+        onPrev={() => setVideoIndex(v => (v === null ? null : (v - 1 + videos.length) % videos.length))}
+        onNext={() => setVideoIndex(v => (v === null ? null : (v + 1) % videos.length))}
+      />
     </>
   )
 }

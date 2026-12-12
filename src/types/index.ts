@@ -31,6 +31,7 @@ export interface GalleryImage {
   title: string
   alt: string
   category: GalleryCategory
+  fullFit?: boolean
   demo?: boolean
 }
 
@@ -38,12 +39,8 @@ export interface GalleryVideo {
   id: string
   src?: string
   youtubeId?: string
-  youtubeUrl?: string
-  tiktokId?: string
-  tiktokUrl?: string
   title: string
   category: GalleryCategory
-  poster?: string
 }
 
 export type AcademicLevel = "O-Level" | "A-Level"
