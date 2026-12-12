@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, CalendarDays, Camera, FlaskConical, HeartHandshake, MapPin, Music2, ShieldCheck, Utensils, Users } from 'lucide-react'
+import { ArrowRight, BookOpen, CalendarDays, Camera, FlaskConical, HeartHandshake, MapPin, Music2, Play, ShieldCheck, Utensils, Users } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import SectionTitle from '../components/SectionTitle'
 import Lightbox from '../components/Lightbox'
@@ -21,6 +21,7 @@ const lifeImages = ['g12', 'g14', 'g17', 'g7', 'g8', 'g26', 'g1', 'g31'].map(id 
 
 export default function SchoolLife() {
   const [index, setIndex] = useState<number | null>(null)
+  const [playYt, setPlayYt] = useState(false)
   return (
     <>
       <PageHero eyebrow="School life" title="A full education, not just a timetable." text="Sport, science, service, creativity and leadership give learners room to discover what they can become." image="/images/sports-girls-pitch.jpg" crumb="School Life" />
@@ -54,7 +55,7 @@ export default function SchoolLife() {
               </button>
             ))}
           </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="overflow-hidden rounded-2xl bg-navy shadow-card">
               <video controls preload="metadata" className="aspect-video w-full object-cover" aria-label="Music, Dance and Drama performance at Victory Secondary School Kassanda (Part 1)">
                 <source src="/videos/mdd-performance-1.mp4" type="video/mp4" />
@@ -66,6 +67,30 @@ export default function SchoolLife() {
                 <source src="/videos/mdd-performance-2.mp4" type="video/mp4" />
               </video>
               <p className="px-4 py-3 text-xs font-semibold text-white/80">Music, Dance & Drama (MDD) — Highlight 2</p>
+            </div>
+            <div className="overflow-hidden rounded-2xl bg-navy shadow-card">
+              <div className="relative aspect-video w-full bg-navy">
+                {playYt ? (
+                  <iframe
+                    src="https://www.youtube.com/embed/NBqWGvhzVks?autoplay=1&rel=0"
+                    title="Victory Secondary School Dancing Akadodi (MDD)"
+                    className="h-full w-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <>
+                    <img src="https://img.youtube.com/vi/NBqWGvhzVks/hqdefault.jpg" alt="Victory Secondary School Dancing Akadodi" loading="lazy" className="h-full w-full object-cover" />
+                    <button type="button" onClick={() => setPlayYt(true)} className="group absolute inset-0 grid place-items-center bg-navy/40 transition hover:bg-navy/50" aria-label="Play Victory Secondary School Dancing Akadodi">
+                      <span className="grid h-12 w-12 place-items-center rounded-full bg-gold text-navy shadow-premium transition group-hover:scale-105"><Play className="ml-0.5 h-5 w-5 fill-current" /></span>
+                    </button>
+                  </>
+                )}
+              </div>
+              <div className="flex items-center justify-between gap-2 px-4 py-3">
+                <p className="truncate text-xs font-semibold text-white/80">Victory SS Dancing Akadodi (MDD)</p>
+                <a href="https://youtu.be/NBqWGvhzVks?si=Rth_Rwsukal_v4yg" target="_blank" rel="noreferrer" className="shrink-0 text-[11px] font-bold text-gold hover:underline">YouTube</a>
+              </div>
             </div>
             <div className="overflow-hidden rounded-2xl bg-navy shadow-card">
               <video controls preload="metadata" className="aspect-video w-full object-cover" aria-label="Prom party celebration at Victory Secondary School Kassanda">

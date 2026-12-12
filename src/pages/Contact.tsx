@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
-import { Clock, Facebook, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react'
+import { Clock, Facebook, Mail, MapPin, MessageCircle, Navigation, Phone, Youtube } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import SectionTitle from '../components/SectionTitle'
 import ContactForm from '../components/ContactForm'
+import TikTokIcon from '../components/TikTokIcon'
 import { getWhatsAppHref, schoolInfo } from '../data/schoolInfo'
 
 export default function Contact() {
@@ -25,6 +26,8 @@ export default function Contact() {
             <div className="mt-5 flex flex-wrap gap-3">
               <a href={whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-growth px-5 py-3 text-sm font-bold text-white transition hover:bg-green-800"><MessageCircle className="h-4 w-4" /> WhatsApp enquiry</a>
               <a href={schoolInfo.facebook} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-royal px-5 py-3 text-sm font-bold text-white transition hover:bg-royal-dark" aria-label="Visit Victory Secondary School Kassanda Facebook page"><Facebook className="h-4 w-4" /> Facebook page</a>
+              <a href={schoolInfo.youtube} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-red-700" aria-label="Visit Victory Secondary School Kassanda on YouTube"><Youtube className="h-4 w-4" /> YouTube</a>
+              <a href={schoolInfo.tiktok} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-bold text-white transition hover:bg-navy-light" aria-label="Visit Victory Secondary School Kassanda on TikTok"><TikTokIcon className="h-4 w-4" /> TikTok</a>
             </div>
           </div>
           <div className="rounded-[2rem] border border-slate-100 bg-white p-6 shadow-card sm:p-8">

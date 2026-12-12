@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, FlaskConical, Globe2, GraduationCap, HeartHandshake, Home as HomeIcon, MapPin, Music2, Quote, ShieldCheck, Sparkles, Users } from 'lucide-react'
+import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, FlaskConical, Globe2, GraduationCap, HeartHandshake, Home as HomeIcon, MapPin, Music2, Play, Quote, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
 import NewsCard from '../components/NewsCard'
+import HeroVideoButton from '../components/HeroVideoButton'
 import { news } from '../data/news'
 import { events } from '../data/events'
 import { schoolInfo } from '../data/schoolInfo'
@@ -40,19 +41,22 @@ const testimonials = [
 export default function Home() {
   return (
     <>
-      <section className="relative isolate min-h-[calc(100vh-76px)] overflow-hidden bg-navy">
+      <section className="relative isolate flex min-h-[calc(100vh-76px)] flex-col justify-between overflow-hidden bg-navy">
         <img src="/images/assembly-lineup.jpg" alt="Victory Secondary School Kassanda students on campus" className="absolute inset-0 h-full w-full object-cover object-center brightness-110" />
         <div className="absolute inset-0 bg-gradient-to-r from-navy/95 from-10% via-navy/65 via-45% to-navy/5" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy/65 via-transparent to-navy/10" />
         <div className="hero-grid absolute inset-0 opacity-35" />
-        <div className="container-page relative flex min-h-[calc(100vh-76px)] items-center py-20">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-3xl">
+        <div className="container-page relative flex flex-1 flex-col items-center justify-center gap-10 py-14 sm:py-16 lg:flex-row lg:items-center lg:justify-between lg:py-20">
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="w-full max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-gold backdrop-blur">Kassanda · Uganda <Sparkles className="h-3.5 w-3.5" /></span>
-            <h1 className="mt-6 text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[68px]">Building Responsible Citizens Through <span className="text-gold">Quality Education.</span></h1>
+            <h1 className="mt-6 text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[64px]">Building Responsible Citizens Through <span className="text-gold">Quality Education.</span></h1>
             <p className="mt-6 max-w-xl text-base leading-8 text-white/70 sm:text-lg">Victory Secondary School Kassanda is a community where discipline, curiosity and achievement grow together — preparing learners for examinations, higher education and responsible adulthood.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/admissions" className="btn-gold">Apply Now <ArrowRight className="h-4 w-4" /></Link>
               <Link to="/about" className="btn-outline">Discover Our School</Link>
+              <a href={schoolInfo.youtube} target="_blank" rel="noreferrer" className="btn-outline">
+                <Play className="h-4 w-4 fill-current text-gold" /> Watch School Video
+              </a>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/60">
               <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-gold" /> O-Level & A-Level</span>
@@ -60,13 +64,16 @@ export default function Home() {
               <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-gold" /> Character & excellence</span>
             </div>
           </motion.div>
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.75, delay: 0.15 }} className="flex items-center justify-center lg:flex-1">
+            <HeroVideoButton />
+          </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0">
+        <div className="relative z-10">
           <div className="container-page">
-            <div className="grid overflow-hidden rounded-t-3xl border border-white/10 bg-white/10 backdrop-blur-xl sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 overflow-hidden rounded-t-3xl border border-white/10 bg-white/10 backdrop-blur-xl lg:grid-cols-4">
               {schoolInfo.stats.map((s, i) => (
-                <div key={s.label} className={`px-5 py-4 ${i < 3 ? 'border-white/10 sm:border-r' : ''}`}>
-                  <p className="font-display text-lg font-extrabold text-gold">{s.value}</p>
+                <div key={s.label} className={`px-4 py-3.5 sm:px-5 sm:py-4 ${i < 3 ? 'border-white/10 lg:border-r' : ''} ${i % 2 === 0 ? 'border-r border-white/10 lg:border-r' : ''} ${i < 2 ? 'border-b border-white/10 lg:border-b-0' : ''}`}>
+                  <p className="font-display text-base font-extrabold text-gold sm:text-lg">{s.value}</p>
                   <p className="mt-0.5 text-xs text-white/55">{s.label}</p>
                 </div>
               ))}
@@ -160,7 +167,12 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-          <div className="mt-9 text-center"><Link to="/school-life" className="btn-primary">Explore school life <ArrowRight className="h-4 w-4" /></Link></div>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Link to="/school-life" className="btn-primary">Explore school life <ArrowRight className="h-4 w-4" /></Link>
+            <a href={schoolInfo.youtube} target="_blank" rel="noreferrer" className="btn-ghost">
+              <Play className="h-4 w-4 fill-current text-royal" /> Watch Akadodi Video
+            </a>
+          </div>
         </div>
       </section>
 

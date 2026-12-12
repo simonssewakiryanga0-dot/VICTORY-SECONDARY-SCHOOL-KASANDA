@@ -21,6 +21,8 @@ export const schoolInfo = {
   whatsapp: "256757941442",
   whatsappDisplay: "+256 757 941442",
   facebook: "https://www.facebook.com/victorysecschkassanda/",
+  youtube: "https://youtu.be/NBqWGvhzVks?si=Rth_Rwsukal_v4yg",
+  tiktok: "https://www.tiktok.com/@ssebayindaisa?lang=en",
   mapQuery: "Kassanda District town near Kyato Hotel Uganda",
   officeHours: "Monday – Friday, 8:00 AM – 5:00 PM",
   stats: [

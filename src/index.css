@@ -32,6 +32,38 @@
 
 .text-balance { text-wrap: balance; }
 
+@keyframes vss-spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vss-pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.42); opacity: 0; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+.vss-orbit-slow {
+  animation: vss-spin-cw 22s linear infinite;
+}
+
+.vss-orbit-boost {
+  animation: vss-spin-cw 9s linear infinite;
+  animation-play-state: paused;
+}
+
+.group:hover .vss-orbit-boost {
+  animation-play-state: running;
+}
+
+.vss-pulse-1 {
+  animation: vss-pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.vss-pulse-2 {
+  animation: vss-pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

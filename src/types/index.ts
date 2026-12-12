@@ -36,7 +36,9 @@ export interface GalleryImage {
 
 export interface GalleryVideo {
   id: string
-  src: string
+  src?: string
+  youtubeId?: string
+  youtubeUrl?: string
   title: string
   category: GalleryCategory
   poster?: string

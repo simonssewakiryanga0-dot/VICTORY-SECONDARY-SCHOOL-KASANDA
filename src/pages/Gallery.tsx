@@ -1,3 +1,5 @@
+
+
 import { useMemo, useRef, useState } from 'react'
 import { Camera, Film, Play } from 'lucide-react'
 import PageHero from '../components/PageHero'
@@ -11,28 +13,47 @@ function VideoCard({ video }: { video: GalleryVideo }) {
   const [playing, setPlaying] = useState(false)
 
   const handlePlay = () => {
-    const el = videoRef.current
-    if (!el) return
     setPlaying(true)
-    el.play().catch(() => { })
+    if (!video.youtubeId) {
+      videoRef.current?.play().catch(() => { })
+    }
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-card">
+    <div id={video.youtubeId ? `video-${video.youtubeId}` : undefined} className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-card">
       <div className="relative aspect-video w-full bg-navy">
-        <video
-          ref={videoRef}
-          controls={playing}
-          preload="metadata"
-          playsInline
-          onPlay={() => setPlaying(true)}
-          onPause={() => { if (videoRef.current?.currentTime === 0) setPlaying(false) }}
-          onEnded={() => setPlaying(false)}
-          className="h-full w-full object-cover"
-          aria-label={video.title}
-        >
-          <source src={video.src} type="video/mp4" />
-        </video>
+        {video.youtubeId ? (
+          playing ? (
+            <iframe
+              src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
+              title={video.title}
+              className="h-full w-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <img
+              src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
+              alt={video.title}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          )
+        ) : (
+          <video
+            ref={videoRef}
+            controls={playing}
+            preload="metadata"
+            playsInline
+            onPlay={() => setPlaying(true)}
+            onPause={() => { if (videoRef.current?.currentTime === 0) setPlaying(false) }}
+            onEnded={() => setPlaying(false)}
+            className="h-full w-full object-cover"
+            aria-label={video.title}
+          >
+            <source src={video.src} type="video/mp4" />
+          </video>
+        )}
         {!playing && (
           <button
             type="button"
@@ -46,9 +67,21 @@ function VideoCard({ video }: { video: GalleryVideo }) {
           </button>
         )}
       </div>
-      <div className="p-4">
-        <p className="text-sm font-bold text-navy">{video.title}</p>
-        <p className="mt-0.5 text-xs font-semibold text-royal">{video.category}</p>
+      <div className="flex items-center justify-between gap-2 p-4">
+        <div className="min-w-0">
+          <p className="truncate text-sm font-bold text-navy">{video.title}</p>
+          <p className="mt-0.5 text-xs font-semibold text-royal">{video.category}</p>
+        </div>
+        {video.youtubeId && (
+          <a
+            href={video.youtubeUrl || `https://youtu.be/${video.youtubeId}`}
+            target="_blank"
+            rel="noreferrer"
+            className="shrink-0 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-navy transition hover:bg-royal hover:text-white"
+          >
+            YouTube
+          </a>
+        )}
       </div>
     </div>
   )

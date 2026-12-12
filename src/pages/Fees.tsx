@@ -63,9 +63,9 @@ export default function Fees() {
           <SectionTitle eyebrow="Day vs boarding" title="Compare the two pathways." text="Both pathways include the full academic programme. Boarding and hostel options add accommodation, meals and residential supervision." centre />
           <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-card">
             <div className="grid grid-cols-3 bg-navy text-white">
-              <div className="p-5 text-sm font-bold">Cost area</div>
-              <div className="border-l border-white/10 p-5 text-center text-sm font-bold">Day</div>
-              <div className="border-l border-white/10 p-5 text-center text-sm font-bold">Boarding / Hostel</div>
+              <div className="p-3 text-xs font-bold sm:p-5 sm:text-sm">Cost area</div>
+              <div className="border-l border-white/10 p-3 text-center text-xs font-bold sm:p-5 sm:text-sm">Day</div>
+              <div className="border-l border-white/10 p-3 text-center text-xs font-bold sm:p-5 sm:text-sm">Boarding / Hostel</div>
             </div>
             {[
               ['Tuition & programme', 'Included', 'Included'],
@@ -76,10 +76,10 @@ export default function Fees() {
               ['A-Level termly fee', formatUGX(250000), formatUGX(470000)],
               ['Registration fee (one-time)', formatUGX(registrationFee.amount), formatUGX(registrationFee.amount)]
             ].map((row, i) => (
-              <div key={row[0]} className={`grid grid-cols-3 text-sm ${i % 2 ? 'bg-slate-50' : 'bg-white'}`}>
-                <div className="p-5 font-semibold text-navy">{row[0]}</div>
-                <div className="border-l border-slate-100 p-5 text-center text-slate-600">{row[1]}</div>
-                <div className="border-l border-slate-100 p-5 text-center font-semibold text-royal">{row[2]}</div>
+              <div key={row[0]} className={`grid grid-cols-3 text-xs sm:text-sm ${i % 2 ? 'bg-slate-50' : 'bg-white'}`}>
+                <div className="p-3 font-semibold text-navy sm:p-5">{row[0]}</div>
+                <div className="border-l border-slate-100 p-3 text-center text-slate-600 sm:p-5">{row[1]}</div>
+                <div className="border-l border-slate-100 p-3 text-center font-semibold text-royal sm:p-5">{row[2]}</div>
               </div>
             ))}
           </div>

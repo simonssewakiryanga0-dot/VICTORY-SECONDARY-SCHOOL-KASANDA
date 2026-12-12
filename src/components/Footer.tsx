@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
-import { MapPin, Mail, Phone, Clock, ArrowUpRight, MessageCircle, Facebook } from 'lucide-react'
+import { MapPin, Mail, Phone, Clock, ArrowUpRight, MessageCircle, Facebook, Youtube } from 'lucide-react'
 import Logo from './Logo'
+import TikTokIcon from './TikTokIcon'
 import { getWhatsAppHref, schoolInfo } from '../data/schoolInfo'
 
 export default function Footer() {
@@ -45,6 +46,12 @@ export default function Footer() {
             </a>
             <a href={schoolInfo.facebook} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-royal px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-royal-dark" aria-label="Victory Secondary School Kassanda on Facebook">
               <Facebook className="h-4 w-4" /> Facebook
+            </a>
+            <a href={schoolInfo.youtube} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700" aria-label="Victory Secondary School Kassanda on YouTube">
+              <Youtube className="h-4 w-4" /> YouTube
+            </a>
+            <a href={schoolInfo.tiktok} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20" aria-label="Victory Secondary School Kassanda on TikTok">
+              <TikTokIcon className="h-4 w-4" /> TikTok
             </a>
           </div>
         </div>

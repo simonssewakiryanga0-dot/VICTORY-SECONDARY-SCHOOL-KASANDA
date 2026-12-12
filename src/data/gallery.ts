@@ -44,7 +44,8 @@ export const galleryImages: GalleryImage[] = [
 export const galleryVideos: GalleryVideo[] = [
   { id: "v1", src: "/videos/mdd-performance-1.mp4", title: "MDD Performance — Highlight 1", category: "MDD" },
   { id: "v2", src: "/videos/mdd-performance-2.mp4", title: "MDD Performance — Highlight 2", category: "MDD" },
-  { id: "v3", src: "/videos/prom-party.mp4", title: "Prom Party Celebration", category: "Prom Party" }
+  { id: "v3", youtubeId: "NBqWGvhzVks", youtubeUrl: "https://youtu.be/NBqWGvhzVks?si=Rth_Rwsukal_v4yg", title: "Victory SS Dancing Akadodi (MDD)", category: "MDD" },
+  { id: "v4", src: "/videos/prom-party.mp4", title: "Prom Party Celebration", category: "Prom Party" }
 ]
 
 export const galleryCategories = ["All", "MDD", "Prom Party", "Graduation", "Sports Day", "School Life"] as const
