@@ -1,18 +1,22 @@
-
-
-import { useMemo, useRef, useState } from 'react'
-import { Camera, Film, Play } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Camera, ExternalLink, Film, Play, X } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import SectionTitle from '../components/SectionTitle'
 import Lightbox from '../components/Lightbox'
+import TikTokIcon from '../components/TikTokIcon'
 import { galleryCategories, galleryImages, galleryVideos } from '../data/gallery'
 import type { GalleryVideo } from '../types'
 
-function VideoCard({ video }: { video: GalleryVideo }) {
+function VideoCard({ video, onOpenTikTok }: { video: GalleryVideo; onOpenTikTok: (v: GalleryVideo) => void }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
 
   const handlePlay = () => {
+    if (video.tiktokId) {
+      onOpenTikTok(video)
+      return
+    }
     setPlaying(true)
     if (!video.youtubeId) {
       videoRef.current?.play().catch(() => { })
@@ -20,9 +24,21 @@ function VideoCard({ video }: { video: GalleryVideo }) {
   }
 
   return (
-    <div id={video.youtubeId ? `video-${video.youtubeId}` : undefined} className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-card">
+    <div id={video.youtubeId ? `video-${video.youtubeId}` : undefined} className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-card transition hover:-translate-y-0.5 hover:shadow-premium">
       <div className="relative aspect-video w-full bg-navy">
-        {video.youtubeId ? (
+        {video.tiktokId ? (
+          <>
+            <img
+              src={video.poster || '/images/prom-party-1.jpg'}
+              alt={video.title}
+              loading="lazy"
+              className="h-full w-full object-cover object-top"
+            />
+            <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-navy/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">
+              <TikTokIcon className="h-3 w-3 text-gold" /> TikTok
+            </span>
+          </>
+        ) : video.youtubeId ? (
           playing ? (
             <iframe
               src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
@@ -82,14 +98,107 @@ function VideoCard({ video }: { video: GalleryVideo }) {
             YouTube
           </a>
         )}
+        {video.tiktokUrl && (
+          <a
+            href={video.tiktokUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-navy transition hover:bg-navy hover:text-white"
+          >
+            <TikTokIcon className="h-3 w-3" /> TikTok
+          </a>
+        )}
       </div>
     </div>
+  )
+}
+
+function TikTokModal({ video, onClose }: { video: GalleryVideo | null; onClose: () => void }) {
+  useEffect(() => {
+    if (!video) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [video, onClose])
+
+  return (
+    <AnimatePresence>
+      {video && video.tiktokId && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label={video.title}
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-navy/90 p-4 backdrop-blur-md"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 16 }}
+            transition={{ duration: 0.24 }}
+            onClick={e => e.stopPropagation()}
+            className="flex max-h-[92vh] w-full max-w-[400px] flex-col overflow-hidden rounded-3xl border border-white/15 bg-navy shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5">
+              <div className="min-w-0">
+                <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
+                  <TikTokIcon className="h-3 w-3" /> {video.category}
+                </p>
+                <h3 className="truncate font-display text-sm font-bold text-white">{video.title}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close video"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="relative h-[68vh] min-h-[420px] max-h-[640px] w-full bg-black">
+              <iframe
+                src={`https://www.tiktok.com/embed/v2/${video.tiktokId}`}
+                title={video.title}
+                className="h-full w-full"
+                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3 text-xs text-white/60">
+              <span>Press Esc or tap outside to close</span>
+              {video.tiktokUrl && (
+                <a
+                  href={video.tiktokUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1 font-bold text-gold transition hover:text-gold-light"
+                >
+                  Open in TikTok <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }
 
 export default function GalleryPage() {
   const [category, setCategory] = useState<string>('All')
   const [index, setIndex] = useState<number | null>(null)
+  const [activeTikTok, setActiveTikTok] = useState<GalleryVideo | null>(null)
+
   const images = useMemo(
     () => (category === 'All' ? galleryImages : galleryImages.filter(i => i.category === category)),
     [category]
@@ -118,7 +227,7 @@ export default function GalleryPage() {
               ))}
             </div>
             <p className="text-xs font-semibold text-slate-500">
-              {images.length} {images.length === 1 ? 'photo' : 'photos'}
+              {images.length} {images.length === 1 ? 'photo' : 'photos'} · {videos.length} {videos.length === 1 ? 'video' : 'videos'}
             </p>
           </div>
 
@@ -165,11 +274,11 @@ export default function GalleryPage() {
         <div className="container-page">
           <SectionTitle
             eyebrow="Watch"
-            title="School Videos"
-            text="Click the play button on any video to watch MDD performances and school celebrations."
+            title={category === 'Prom Party' ? 'Prom Party Videos' : category === 'MDD' ? 'MDD Videos' : 'School Videos'}
+            text="Click the play button on any video to watch MDD performances, Prom Party reels and school celebrations."
           />
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {videos.map(v => <VideoCard key={v.id} video={v} />)}
+            {videos.map(v => <VideoCard key={v.id} video={v} onOpenTikTok={setActiveTikTok} />)}
           </div>
         </div>
       </section>
@@ -183,6 +292,8 @@ export default function GalleryPage() {
           onNext={() => setIndex((index + 1) % images.length)}
         />
       )}
+
+      <TikTokModal video={activeTikTok} onClose={() => setActiveTikTok(null)} />
     </>
   )
 }

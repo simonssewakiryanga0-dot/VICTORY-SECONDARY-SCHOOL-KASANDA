@@ -45,7 +45,47 @@ export const galleryVideos: GalleryVideo[] = [
   { id: "v1", src: "/videos/mdd-performance-1.mp4", title: "MDD Performance — Highlight 1", category: "MDD" },
   { id: "v2", src: "/videos/mdd-performance-2.mp4", title: "MDD Performance — Highlight 2", category: "MDD" },
   { id: "v3", youtubeId: "NBqWGvhzVks", youtubeUrl: "https://youtu.be/NBqWGvhzVks?si=Rth_Rwsukal_v4yg", title: "Victory SS Dancing Akadodi (MDD)", category: "MDD" },
-  { id: "v4", src: "/videos/prom-party.mp4", title: "Prom Party Celebration", category: "Prom Party" }
+  { id: "v4", src: "/videos/prom-party.mp4", title: "Prom Party Celebration", category: "Prom Party" },
+  {
+    id: "v5",
+    tiktokId: "7656876731214630151",
+    tiktokUrl: "https://www.tiktok.com/@gerald.pro.25634/video/7656876731214630151?lang=en",
+    title: "Prom Party Highlight — Reel 1",
+    category: "Prom Party",
+    poster: "/images/prom-party-1.jpg"
+  },
+  {
+    id: "v6",
+    tiktokId: "7454291352998677766",
+    tiktokUrl: "https://www.tiktok.com/@planedgf2/photo/7454291352998677766?lang=en",
+    title: "Prom Party Moments — Showcase",
+    category: "Prom Party",
+    poster: "/images/prom-party-2.jpg"
+  },
+  {
+    id: "v7",
+    tiktokId: "7671108467238751506",
+    tiktokUrl: "https://www.tiktok.com/@nujjumu.ug256/video/7671108467238751506?lang=en",
+    title: "Prom Party Celebration — Reel 2",
+    category: "Prom Party",
+    poster: "/images/compound-decorated.jpg"
+  },
+  {
+    id: "v8",
+    tiktokId: "7672098058389245191",
+    tiktokUrl: "https://www.tiktok.com/@nujjumu.ug256/video/7672098058389245191?lang=en",
+    title: "Prom Party Dance & Vibes — Reel 3",
+    category: "Prom Party",
+    poster: "/images/alevel-friends-smiling.jpg"
+  },
+  {
+    id: "v9",
+    tiktokId: "7518517907433753912",
+    tiktokUrl: "https://www.tiktok.com/@user944024882481/video/7518517907433753912?lang=en",
+    title: "Prom Party Memories — Reel 4",
+    category: "Prom Party",
+    poster: "/images/alevel-pair-campus.jpg"
+  }
 ]
 
 export const galleryCategories = ["All", "MDD", "Prom Party", "Graduation", "Sports Day", "School Life"] as const

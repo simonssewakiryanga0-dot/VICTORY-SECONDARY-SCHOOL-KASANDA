@@ -39,6 +39,8 @@ export interface GalleryVideo {
   src?: string
   youtubeId?: string
   youtubeUrl?: string
+  tiktokId?: string
+  tiktokUrl?: string
   title: string
   category: GalleryCategory
   poster?: string
