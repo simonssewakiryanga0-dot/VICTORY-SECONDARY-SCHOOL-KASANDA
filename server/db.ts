@@ -4,10 +4,11 @@ import { DatabaseSync } from 'node:sqlite'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const dataDir = path.resolve(__dirname, '..', 'data')
-fs.mkdirSync(dataDir, { recursive: true })
+export const dbPath = process.env.DATABASE_PATH?.trim()
+  ? path.resolve(process.env.DATABASE_PATH.trim())
+  : path.resolve(__dirname, '..', 'data', 'victory_school.db')
+fs.mkdirSync(path.dirname(dbPath), { recursive: true })
 
-export const dbPath = path.join(dataDir, 'victory_school.db')
 export const db = new DatabaseSync(dbPath)
 
 db.exec(`
